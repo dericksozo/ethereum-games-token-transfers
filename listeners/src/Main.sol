@@ -3,22 +3,14 @@ pragma solidity ^0.8.13;
 
 import "sim-idx-sol/Simidx.sol";
 import "sim-idx-generated/Generated.sol";
-import "./UniswapV3FactoryListener.sol";
+import "./EthereumGamesTokenListener.sol";
 
 contract Triggers is BaseTriggers {
     function triggers() external virtual override {
-        UniswapV3FactoryListener listener = new UniswapV3FactoryListener();
+        EthereumGamesTokenListener listener = new EthereumGamesTokenListener();
         addTrigger(
-            chainContract(Chains.Ethereum, 0x1F98431c8aD98523631AE4a59f267346ea31F984),
-            listener.triggerOnCreatePoolFunction()
-        );
-        addTrigger(
-            chainContract(Chains.Unichain, 0x1F98400000000000000000000000000000000003),
-            listener.triggerOnCreatePoolFunction()
-        );
-        addTrigger(
-            chainContract(Chains.Base, 0x33128a8fC17869897dcE68Ed026d694621f6FDfD),
-            listener.triggerOnCreatePoolFunction()
+            chainContract(Chains.Ethereum, 0x3fC29836E84E471a053D2D9E80494A867D670EAD),
+            listener.triggerOnTransferEvent()
         );
     }
 }
